@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>私の健康アプリ</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; background: #f0f4f8; }
+        .card { background: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <h1>健康ダッシュボード</h1>
+    
+    <div class="card">
+        <h2>歩数: <span id="steps">0</span>歩</h2>
+        <button onclick="addStep()">＋歩数を追加</button>
+    </div>
+
+    <div class="card">
+        <h2>水分補給: <span id="water">0</span>杯</h2>
+        <button onclick="addWater()">＋コップ1杯追加</button>
+    </div>
+
+    <script>
+        let steps = localStorage.getItem('steps') || 0;
+        let water = localStorage.getItem('water') || 0;
+
+        document.getElementById('steps').innerText = steps;
+        document.getElementById('water').innerText = water;
+
+        function addStep() {
+            steps++;
+            localStorage.setItem('steps', steps);
+            document.getElementById('steps').innerText = steps;
+        }
+
+        function addWater() {
+            water++;
+            localStorage.setItem('water', water);
+            document.getElementById('water').innerText = water;
+        }
+    </script>
+</body>
+</html>
